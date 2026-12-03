@@ -337,3 +337,28 @@ input[type='range'] { accent-color: var(--kuning-tua); width: 100%; height: 24px
 
 .peta-panel .seg { flex: none; }
 .jam { user-select: none; }
+
+/* peta skematik saat peta dasar gagal dimuat */
+.peta-skema { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--surface-2); }
+.peta-skema svg { flex: 1; min-height: 0; width: 100%; }
+.peta-info-kecil { padding: 8px 14px 12px; font-size: 0.8125rem; color: var(--text-2); text-align: center; }
+@media (max-width: 640px) { .toast:nth-child(n + 2) { display: none; } }
+
+/* halaman perawatan perangkat */
+.rawat-grid { align-items: start; }
+.rawat-perangkat, .rawat-tugas { border-top: 1px solid var(--line); padding: 14px 0; display: grid; gap: 8px; }
+.rawat-perangkat > header, .rawat-tugas > header { display: flex; justify-content: space-between; gap: 8px; }
+.rawat-masalah { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; }
+.rawat-masalah b { display: inline-flex; gap: 6px; align-items: center; }
+.rawat-masalah p, .rawat-tugas p { color: var(--text-2); font-size: 0.875rem; margin-top: 2px; }
+.rawat-tugas fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; display: grid; gap: 8px; }
+.rawat-tugas legend { font-size: 0.8125rem; color: var(--text-2); padding: 0 4px; }
+.rawat-tugas label { display: flex; gap: 8px; align-items: center; font-size: 0.9375rem; }
+.rawat-gagal { color: var(--critical); }
+.rawat-sub { margin-top: 14px; font-size: 0.9375rem; }
+.rawat-riwayat { display: grid; gap: 6px; font-size: 0.875rem; margin-top: 6px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 640px) { .rawat-masalah { grid-template-columns: auto 1fr; } .rawat-masalah > button { grid-column: 1 / -1; } }
+.data-lama { margin-left: 6px; padding: 1px 6px; border: 1px dashed var(--text-2); border-radius: 3px; font-size: 0.75rem; color: var(--text-2); white-space: nowrap; }
+.data-lama-info { padding: 10px 12px; border: 1px dashed var(--text-2); border-radius: 4px; font-size: 0.875rem; color: var(--text-2); }
+.data-lama-info a { text-decoration: underline; }
