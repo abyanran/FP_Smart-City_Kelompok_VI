@@ -4,6 +4,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { HEX, statusOf, useSim, useTema } from '../store/sim.js'
 import { PUL } from '../data/tps.js'
+import PetaSkema from './PetaSkema.jsx'
 
 setWorkerUrl(workerUrl)
 
@@ -181,7 +182,7 @@ export default function PetaKota({ mode = '3d', pilih, onPilih, rute, truk = tru
     <div className={`peta ${className}`}>
       <div ref={el} className="peta-gl" />
       {muat && !gagal && <p className="peta-info">Memuat peta Bandung…</p>}
-      {gagal && <p className="peta-info">Peta dasar butuh internet. Sambungkan lalu muat ulang halaman.</p>}
+      {gagal && <PetaSkema pilih={pilih} onPilih={onPilih} rute={rute} laporan={laporan} truk={truk} />}
     </div>
   )
 }

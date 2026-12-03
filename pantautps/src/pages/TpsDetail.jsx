@@ -60,6 +60,7 @@ export default function TpsDetail() {
             <Garis x0={x0} x1={now + 1} ymax={130} tinggi={240} unit="%" fy={(v) => n0(v)} fx={(x, p) => (p ? `${tglPendek(x)}, ${jam(x)}` : jam(x))} xticks={xt}
               acuan={[{ nama: 'Bak penuh 100%', y: 100 }]} seri={[{ nama: 'isi bak', warna: 'var(--s1)', area: true, data: hist.map((h) => ({ x: h.t, y: h.level * 100 })) }]} />
           </section>
+          {now - t.terakhir > 60 && <p className="data-lama-info">Perangkat tidak mengirim data sejak {lalu(now, t.terakhir)}. Isi yang tampil adalah bacaan terakhir, bukan kondisi bak sekarang. Lihat <Link to="/dasbor/rawat">Perawatan</Link>.</p>}
           <dl className="sensor">
             <div><Ruler size={18} /><dt>Jarak ultrasonik</dt><dd>{jarakCm(t.level)} cm</dd></div>
             <div><Radio size={18} /><dt>Sinyal NB-IoT</dt><dd>{n0(t.rssi)} dBm</dd></div>

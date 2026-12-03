@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { TPS0, KOTA, HEX, statusOf, jarakCm, PUL } from '../data/tps.js'
 import { km } from '../lib/route.js'
 import { rng } from '../lib/fmt.js'
+import { diagnosa, mati, terapkan } from '../lib/diag.js'
 
 const DAY = 1440
 // Pola buangan harian: puncak pagi dan malam, rata-rata 1.
@@ -65,6 +66,11 @@ function step(s, dt) {
     const olah = buang * bagianMandiri
     kota.timbulan += buang
     kota.mandiri += olah
+    if (mati(t)) {
+      // Perangkat mati: bak tetap terisi, tetapi dashboard tidak menerima data. level (yang tampil)
+      // tertahan di bacaan terakhir, nyata menyimpan isi sebenarnya sampai perangkat hidup lagi.
+      return { ...t, nyata: Math.min(1.3, (t.nyata ?? t.level) + (buang - olah) / t.cap), baterai: Math.max(0, t.baterai - dt * (t.kuras ?? 0.0004)) }
+    }
     let level = t.level + (buang - olah) / t.cap
     if (level > 1.3) {
       stacked += (level - 1.3) * t.cap
@@ -73,7 +79,7 @@ function step(s, dt) {
     if (t.level < 0.8 && level >= 0.8) alerts.push(alertOf(now, 'hampir', t, level))
     if (t.level < 1 && level >= 1) alerts.push(alertOf(now, 'penuh', t, level))
     const lapor = Math.floor(now / 15) !== Math.floor(s.now / 15)
-    return { ...t, level, terakhir: lapor ? now : t.terakhir, baterai: Math.max(5, t.baterai - dt * 0.0004) }
+    return { ...t, level, terakhir: lapor ? now : t.terakhir, baterai: Math.max(0, t.baterai - dt * (t.kuras ?? 0.0004)) }
   })
 
   if (hariBaru) kota.timbulan = kota.mandiri = 0 // buangan langkah ini milik hari kemarin
@@ -87,7 +93,7 @@ function step(s, dt) {
       const muat = Math.min(k.ton, Math.max(0, (t.level - 0.04) * t.cap))
       const boleh = Math.min(muat, Math.max(0, sc.kuota - kota.tpa))
       kota.tpa += boleh
-      if (boleh > 0.5) tps[i] = { ...t, level: t.level - boleh / t.cap, angkut: now }
+      if (boleh > 0.5) tps[i] = { ...t, level: t.level - boleh / t.cap, ...(t.nyata != null ? { nyata: Math.max(0, t.nyata - boleh / t.cap) } : {}), angkut: now }
       alerts.push({ ...alertOf(now, boleh > 0.5 ? 'angkut' : 'tolak', t, t.level), ton: boleh })
     } else {
       trucks.push(k)
@@ -127,7 +133,7 @@ function step(s, dt) {
     kota.jejak = [...kota.jejak, { t: now, timbulan: kota.timbulan, tpa: kota.tpa, mandiri: kota.mandiri }]
   }
   if (Math.floor(now / 30) !== Math.floor(s.now / 30)) {
-    tps = tps.map((t) => ({ ...t, hist: [...t.hist.slice(-95), { t: now, level: t.level }] }))
+    tps = tps.map((t) => (mati(t) ? t : { ...t, hist: [...t.hist.slice(-95), { t: now, level: t.level }] }))
   }
   return {
     now, tps, trucks, tugas, kota, stacked, kuotaAlert,
@@ -152,6 +158,14 @@ const awal = () => {
     const f = Math.min(1.12 / t.level, 0.45 + sebar() * 1.25)
     return { ...t, level: t.level * f, hist: t.hist.map((h) => ({ ...h, level: Math.min(1.2, h.level * f) })) }
   })
+  // Beberapa perangkat sengaja diberi gangguan supaya halaman Perawatan ada isinya (simulasi).
+  // TPS-06: bacaan tertahan sejak 190 menit lalu (level lama), isi sebenarnya terus naik.
+  // TPS-04: baterai 7% dan dibuat terkuras cepat (simulasi) supaya habis saat demo.
+  const rusak = {
+    'TPS-06': (t) => ({ gangguan: 'offline', terakhir: s.now - 190, level: t.hist.at(-7)?.level ?? t.level, nyata: t.level }),
+    'TPS-12': () => ({ baterai: 13 }), 'TPS-04': () => ({ baterai: 7, kuras: 0.012 }), 'TPS-21': () => ({ rssi: -113 }),
+  }
+  s.tps = s.tps.map((t) => (rusak[t.id] ? { ...t, ...rusak[t.id](t) } : t))
   for (const t of s.tps) {
     if (t.level >= 0.8) s.alerts = [alertOf(s.now - Math.round(sebar() * 55), t.level >= 1 ? 'penuh' : 'hampir', t, t.level), ...s.alerts]
   }
@@ -163,6 +177,7 @@ export const useSim = create((set, get) => ({
   ...awal(),
   kecepatan: 1, // menit simulasi per detik
   laporan: loadLap(),
+  rawat: [], // tugas perawatan perangkat (hanya di memori; ikut reset bersama simulasi)
   toasts: [],
   tick: (dtReal) => {
     const s = get()
@@ -184,7 +199,7 @@ export const useSim = create((set, get) => ({
   },
   setKecepatan: (k) => set({ kecepatan: k }),
   setSkenario: (k) => set({ skenario: k, sc: SKENARIO[k], stacked: 0, kuotaAlert: 0 }),
-  reset: () => set({ ...awal(), kecepatan: 1, toasts: [] }),
+  reset: () => set({ ...awal(), kecepatan: 1, toasts: [], rawat: [] }),
   tugaskan: (id) =>
     set((s) =>
       s.tugas.includes(id) || s.trucks.some((t) => t.tpsId === id)
@@ -205,6 +220,25 @@ export const useSim = create((set, get) => ({
         tugas: s.tugas.filter((x) => x !== id),
         kota: { ...s.kota, tpa: s.kota.tpa + boleh },
         alerts: [{ ...alertOf(s.now, ok ? 'angkut' : 'tolak', t, t.level), ton: boleh }, ...s.alerts],
+      }
+    }),
+  buatRawat: (tpsId, kode, judul) =>
+    set((s) => (s.rawat.some((r) => r.tpsId === tpsId && r.kode === kode && r.status !== 'selesai') ? {} : {
+      rawat: [{ id: 'WO-' + (101 + s.rawat.length), tpsId, kode, judul, status: 'dibuat', t: s.now, log: [] }, ...s.rawat],
+      toasts: [...s.toasts, { key: 'w' + Date.now(), teks: 'Tugas perawatan dibuat', sub: `${s.tps.find((t) => t.id === tpsId).nama}: ${judul}` }].slice(-3),
+    })),
+  mulaiRawat: (id) => set((s) => ({ rawat: s.rawat.map((r) => (r.id === id ? { ...r, status: 'dikerjakan', mulai: s.now } : r)) })),
+  // Tindakan dicatat dulu; tugas hanya selesai bila perangkat benar-benar pulih setelah diperiksa ulang.
+  selesaiRawat: (id, tindakan) =>
+    set((s) => {
+      const r = s.rawat.find((x) => x.id === id)
+      const t0 = s.tps.find((x) => x.id === r.tpsId)
+      const t1 = terapkan(t0, r.kode, tindakan, s.now)
+      const pulih = !diagnosa(t1, s.now).some((m) => m.kode === r.kode)
+      return {
+        tps: s.tps.map((x) => (x.id === r.tpsId ? t1 : x)),
+        rawat: s.rawat.map((x) => (x.id === id ? { ...x, status: pulih ? 'selesai' : 'dikerjakan', selesai: pulih ? s.now : undefined, log: [...x.log, { t: s.now, tindakan, pulih }] } : x)),
+        toasts: [...s.toasts, { key: 'w' + Date.now(), teks: pulih ? 'Perangkat pulih' : 'Masalah belum teratasi', sub: pulih ? t0.nama : `${t0.nama}: tindakan itu belum menyelesaikan penyebabnya` }].slice(-3),
       }
     }),
   bacaSemua: () => set((s) => ({ alerts: s.alerts.map((a) => ({ ...a, baca: true })) })),

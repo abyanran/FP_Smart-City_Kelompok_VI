@@ -42,7 +42,7 @@ export default function TpsList() {
             {baris.map((t) => (
               <tr key={t.id} tabIndex={0} onClick={() => nav(`/dasbor/tps/${t.id}`)} onKeyDown={(e) => e.key === 'Enter' && nav(`/dasbor/tps/${t.id}`)}>
                 <td><b>{t.nama}</b></td>
-                <td><span className="isi-bar"><em><i style={{ width: `${Math.min(100, t.level * 100)}%`, background: HEX[statusOf(t.level)] }} /></em>{pct(t.level)}</span></td>
+                <td><span className="isi-bar"><em><i style={{ width: `${Math.min(100, t.level * 100)}%`, background: HEX[statusOf(t.level)] }} /></em>{pct(t.level)}{now - t.terakhir > 60 && <small className="data-lama">data lama</small>}</span></td>
                 <td><Status level={t.level} /></td>
                 <td>{n1(t.level * t.cap)} ton</td><td>{n1(t.rate)} ton</td><td>{jarakCm(t.level)} cm</td><td>{Math.round(t.baterai)}%</td><td>{lalu(now, t.terakhir)}</td>
               </tr>

@@ -11,7 +11,8 @@ const warna = (u) => (u < 0.95 ? '#dc3c3d' : u < 0.99 ? '#f18a59' : u < 0.9975 ?
 export default function Uji() {
   const [h, setH] = useState(null)
   const bawah = UJI.uptime.map((r) => r.reduce((s, x) => s + x, 0) / 30).filter((x) => x < 0.99).length
-  const target = [
+  const target = [ // ok tidak ditampilkan: angka simulasi tidak boleh terbaca sebagai target tercapai
+   
     ['Selisih rata-rata', `${koma(UJI.meanErr, 1)}%`, 'Target maksimal 10%', UJI.meanErr <= 10], ['Notifikasi terlama', `${koma(UJI.maxLat, 1)} menit`, 'Target maksimal 15 menit', UJI.maxLat <= 15],
     ['Uptime 30 hari', `${koma(UJI.up * 100, 2)}%`, 'Target minimal 99%', UJI.up >= 0.99],
   ]
@@ -20,7 +21,7 @@ export default function Uji() {
       <div className="judul-hal"><h1>Uji kinerja</h1></div>
       <p className="pengantar">Contoh tampilan hasil uji. Semua angka di halaman ini simulasi dan akan diganti data pengujian lapangan.</p>
       <div className="ubin tiga">
-        {target.map(([n, v, t, ok]) => <div key={n}><span>{n}</span><b>{v}</b><small className="redup"><Ikon v={ok ? 'good' : 'critical'} /> {t}</small></div>)}
+        {target.map(([n, v, t, ok]) => <div key={n}><span>{n}</span><b>{v}</b><small className="redup">{t} · nilai simulasi</small></div>)}
       </div>
       <div className="dua-sama">
         <section className="kartu">

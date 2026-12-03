@@ -16,13 +16,14 @@ const Rute = lazy(() => import('./pages/Rute.jsx'))
 const Andai = lazy(() => import('./pages/Andai.jsx'))
 const Laporan = lazy(() => import('./pages/Laporan.jsx'))
 const Integrasi = lazy(() => import('./pages/Integrasi.jsx'))
+const Rawat = lazy(() => import('./pages/Rawat.jsx'))
 const Uji = lazy(() => import('./pages/Uji.jsx'))
 const Lapor = lazy(() => import('./pages/Lapor.jsx'))
 const Petugas = lazy(() => import('./pages/Petugas.jsx'))
 
 const JUDUL = {
   '/': 'PantauTPS', '/dasbor': 'Ringkasan', '/dasbor/peta': 'Peta 3D', '/dasbor/tps': 'Daftar TPS', '/dasbor/rute': 'Rute angkut',
-  '/dasbor/andai': 'Uji skenario', '/dasbor/laporan': 'Laporan warga', '/dasbor/data': 'Satu data', '/dasbor/uji': 'Uji kinerja',
+  '/dasbor/andai': 'Uji skenario', '/dasbor/laporan': 'Laporan warga', '/dasbor/data': 'Satu data', '/dasbor/uji': 'Uji kinerja', '/dasbor/rawat': 'Perawatan',
   '/lapor': 'Lapor TPS', '/petugas': 'Aplikasi petugas',
 }
 
@@ -67,6 +68,7 @@ export default function App() {
             <Route path="andai" element={<Andai />} />
             <Route path="laporan" element={<Laporan />} />
             <Route path="data" element={<Integrasi />} />
+            <Route path="rawat" element={<Rawat />} />
             <Route path="uji" element={<Uji />} />
           </Route>
           <Route path="/lapor" element={<Lapor />} />
