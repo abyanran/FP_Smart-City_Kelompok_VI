@@ -111,10 +111,10 @@ function Masalah() {
 }
 
 const LAPIS = [
-  ['Perangkat', 'Sensor ultrasonik di atas bak mengukur jarak ke permukaan sampah. Makin pendek jaraknya, makin penuh baknya.'],
-  ['Jaringan', 'Data dikirim lewat NB-IoT, misalnya setiap 15 menit. Paketnya kecil dan hemat baterai.'],
-  ['Platform', 'ThingsBoard menyatukan data sensor, DLH, kecamatan, dan bank sampah dalam satu format.'],
-  ['Aplikasi', 'Dasbor DLH, notifikasi petugas, dan laporan warga memakai data yang sama.'],
+  ['Perangkat', 'Dua sensor ultrasonik Milesight EM400-UDL di dinding bangunan TPS memantau kepenuhan 3 zona (Organik, Anorganik, Residu), dilengkapi Timbangan Digital + Milesight UC300 untuk pencatatan berat.'],
+  ['Jaringan', 'Data dikirim lewat Private LoRaWAN (Gateway UG65 AS923-2) dengan backhaul Ethernet/4G ke platform secara berkala dan hemat baterai.'],
+  ['Platform', 'ChirpStack v4 dan ThingsBoard CE menyatukan telemetri sensor, penimbangan UC300, aturan alarm ≥80%, serta pencocokan residu WIS DLH.'],
+  ['Aplikasi', 'Dasbor DLH, antarmuka petugas TPS 3R, siklus ekonomi sirkular organik, dan laporan warga memakai sumber data yang sama.'],
 ]
 
 function CaraKerja() {

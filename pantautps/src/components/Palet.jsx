@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Database, Gauge, Home, LayoutDashboard, Map, MessageSquareWarning, Moon, Route, Search, SlidersHorizontal, Smartphone, Trash2, Truck, Wrench } from 'lucide-react'
+import { Database, Gauge, Home, LayoutDashboard, Map, MessageSquareWarning, Moon, Recycle, Route, Search, SlidersHorizontal, Smartphone, Trash2, Truck, Wrench } from 'lucide-react'
 import { useSim, useTema, useUI } from '../store/sim.js'
 import { pct } from '../lib/fmt.js'
 
@@ -22,6 +22,7 @@ function Isi() {
       { I: LayoutDashboard, n: 'Ringkasan', f: ke('/dasbor') },
       { I: Map, n: 'Peta 3D', f: ke('/dasbor/peta') },
       { I: Trash2, n: 'Daftar TPS', f: ke('/dasbor/tps') },
+      { I: Recycle, n: 'Ekonomi sirkular', k: 'maggot kompos biogas organik residu', f: ke('/dasbor/sirkular') },
       { I: Route, n: 'Rute angkut', f: ke('/dasbor/rute') },
       { I: SlidersHorizontal, n: 'Uji skenario', k: 'andai', f: ke('/dasbor/andai') },
       { I: MessageSquareWarning, n: 'Laporan warga', f: ke('/dasbor/laporan') },

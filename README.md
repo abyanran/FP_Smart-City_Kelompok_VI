@@ -19,14 +19,15 @@ PantauTPS adalah rancangan sistem yang membaca isi TPS dengan sensor ultrasonik,
 
 | Fitur | Keterangan |
 |---|---|
-| Ringkasan DLH | Selisih timbulan terhadap kuota, proyeksi sampai pukul 24.00, dan peringatan |
-| Peta 3D | Isi setiap TPS sebagai kolom, posisi truk, dan laporan warga |
-| Detail TPS | Penampang bak, riwayat isi, kondisi sensor, dan perkiraan waktu penuh |
+| Ringkasan DLH | Selisih timbulan terhadap kuota, proyeksi 24.00, statistik berat resmi UC300 per kategori (Organik/Anorganik/Residu), status 60 sensor EM400-UDL, dan alert aktif |
+| Peta 3D | Tapak bangunan fasilitas TPS 3D, pratinjau bangunan mini, 3 zona pemilahan, truk, dan laporan warga |
+| Detail TPS | Visualisasi bangunan TPS 3R proper (atap, dinding, 3 zona fisik, area penerimaan & timbangan UC300), 2× sensor dinding EM400-UDL yang dapat dikonfigurasi, simulasi uplink & penimbangan, dan lifecycle alert |
+| Ekonomi sirkular | Diagram siklus pengolahan sampah organik (Maggot BSF → Larva pakan → Peternakan → Biogas CH₄ → Listrik fasilitas & Digestate + Kasgot + Daun → Kompos → RTH → Rumah tangga), jalur anorganik terpisah, serta pencocokan residu WIS DLH |
 | Rute angkut | Jadwal tetap dibandingkan dengan rute berbasis data |
 | Uji skenario | Libur panjang, kuota dipangkas, TPA tutup, dan olah 500 ton |
 | Lapor warga | Pilih jenis, tandai lokasi, tambah foto, lalu lacak statusnya |
-| Aplikasi petugas | Tugas terurut dari TPS paling penuh |
-| Satu data | Penyeragaman data sensor, DLH, kecamatan, dan bank sampah |
+| Aplikasi petugas | Pencatatan timbangan semi-manual UC300 (terima berat, koreksi kategori, konfirmasi resmi), tugas angkut, dan penanganan alert EM400-UDL (Active → Acknowledged → Resolved) |
+| IoT & Satu data | Arsitektur IoT Paket T2.3 (Private LoRaWAN UG65 + ChirpStack v4 + ThingsBoard CE + PostgreSQL + WIS DLH) dan penyeragaman format Satu Data |
 | Uji kinerja | Rancangan tampilan untuk tiga target pengujian |
 
 ## Tampilan

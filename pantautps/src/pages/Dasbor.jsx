@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Bell, Database, Gauge, LayoutDashboard, Map, Menu, MessageSquareWarning, Moon, Route, Search, Smartphone, SlidersHorizontal, Sun, Trash2, Wrench, X } from 'lucide-react'
+import { Bell, Database, Gauge, LayoutDashboard, Map, Menu, MessageSquareWarning, Moon, Recycle, Route, Search, Smartphone, SlidersHorizontal, Sun, Trash2, Wrench, X } from 'lucide-react'
 import { Logo, Ikon } from '../components/ui.jsx'
 import { PESAN, useSim, useTema, useUI } from '../store/sim.js'
 import { jam, lalu, tanggal } from '../lib/fmt.js'
 
 const MENU = [
-  ['/dasbor', LayoutDashboard, 'Ringkasan'], ['/dasbor/peta', Map, 'Peta 3D'], ['/dasbor/tps', Trash2, 'Daftar TPS'], ['/dasbor/rute', Route, 'Rute angkut'],
-  ['/dasbor/andai', SlidersHorizontal, 'Uji skenario'], ['/dasbor/laporan', MessageSquareWarning, 'Laporan warga'], ['/dasbor/rawat', Wrench, 'Perawatan'], ['/dasbor/data', Database, 'Satu data'], ['/dasbor/uji', Gauge, 'Uji kinerja'],
+  ['/dasbor', LayoutDashboard, 'Ringkasan'], ['/dasbor/peta', Map, 'Peta 3D'], ['/dasbor/tps', Trash2, 'Daftar TPS'], ['/dasbor/sirkular', Recycle, 'Ekonomi sirkular'], ['/dasbor/rute', Route, 'Rute angkut'],
+  ['/dasbor/andai', SlidersHorizontal, 'Uji skenario'], ['/dasbor/laporan', MessageSquareWarning, 'Laporan warga'], ['/dasbor/rawat', Wrench, 'Perawatan'], ['/dasbor/data', Database, 'IoT & Satu data'], ['/dasbor/uji', Gauge, 'Uji kinerja'],
 ]
 
 function Jam() {

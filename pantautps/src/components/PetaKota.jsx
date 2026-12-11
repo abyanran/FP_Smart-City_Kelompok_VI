@@ -36,21 +36,19 @@ async function gaya(tema) {
   return structuredClone(cache[tema])
 }
 
-const lingkar = (lat, lng, r) => {
-  const c = []
-  for (let i = 0; i <= 6; i++) {
-    const a = (i / 6) * Math.PI * 2
-    c.push([lng + (Math.cos(a) * r) / 111320 / Math.cos((lat * Math.PI) / 180), lat + (Math.sin(a) * r) / 110540])
-  }
-  return [c]
+// Tapak persegi panjang bangunan fasilitas TPS 3R (bukan kolom heksagonal bak kecil)
+const bangunanTapak = (lat, lng, rx = 250, ry = 165) => {
+  const dx = rx / 111320 / Math.cos((lat * Math.PI) / 180)
+  const dy = ry / 110540
+  return [[[lng - dx, lat - dy], [lng + dx, lat - dy], [lng + dx, lat + dy], [lng - dx, lat + dy], [lng - dx, lat - dy]]]
 }
 const fc = (features) => ({ type: 'FeatureCollection', features })
 const kolom = (tps, pilih) =>
   fc(tps.map((t) => ({
-    type: 'Feature', properties: { id: t.id, h: Math.max(60, t.level * 1500), c: t.id === pilih ? '#5cc8ff' : HEX[statusOf(t.level)] },
-    geometry: { type: 'Polygon', coordinates: lingkar(t.lat, t.lng, 230) },
+    type: 'Feature', properties: { id: t.id, h: Math.max(70, t.level * 1450), c: t.id === pilih ? '#5cc8ff' : HEX[statusOf(t.level)] },
+    geometry: { type: 'Polygon', coordinates: bangunanTapak(t.lat, t.lng) },
   })))
-const tapak = (tps) => fc(tps.filter((t) => t.level < 0.98).map((t) => ({ type: 'Feature', properties: { b: t.level * 1500, h: 1500 }, geometry: { type: 'Polygon', coordinates: lingkar(t.lat, t.lng, 230) } })))
+const tapak = (tps) => fc(tps.filter((t) => t.level < 0.98).map((t) => ({ type: 'Feature', properties: { b: t.level * 1450, h: 1450 }, geometry: { type: 'Polygon', coordinates: bangunanTapak(t.lat, t.lng) } })))
 const titik = (tps) => fc(tps.map((t) => ({ type: 'Feature', properties: { id: t.id, c: HEX[statusOf(t.level)], n: t.kec, p: Math.round(t.level * 100) + '%' }, geometry: { type: 'Point', coordinates: [t.lng, t.lat] } })))
 
 const lengkung = (a, b, n = 24) => {

@@ -362,3 +362,215 @@ input[type='range'] { accent-color: var(--kuning-tua); width: 100%; height: 24px
 .data-lama { margin-left: 6px; padding: 1px 6px; border: 1px dashed var(--text-2); border-radius: 3px; font-size: 0.75rem; color: var(--text-2); white-space: nowrap; }
 .data-lama-info { padding: 10px 12px; border: 1px dashed var(--text-2); border-radius: 4px; font-size: 0.875rem; color: var(--text-2); }
 .data-lama-info a { text-decoration: underline; }
+
+
+/* ===== UPGRADE PANTAUTPS: BANGUNAN TPS, EM400-UDL, UC300, SIRKULAR, ARSITEKTUR ===== */
+.pill-simulasi {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px;
+  background: var(--surface-2); border: 1px dashed var(--line-2);
+  font-size: 0.75rem; font-weight: 600; color: var(--text-2); white-space: nowrap;
+}
+.pill-kat {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+}
+.badge-st {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 3px;
+  font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+}
+.badge-st.b-ok { background: rgba(10, 172, 35, 0.14); color: #0b8a1f; }
+.badge-st.b-warn { background: rgba(241, 138, 89, 0.18); color: #c4561e; }
+.badge-st.b-crit { background: rgba(220, 60, 61, 0.16); color: #c42728; }
+.badge-st.b-info { background: rgba(37, 125, 224, 0.14); color: #1c65b8; }
+:root[data-theme='dark'] .badge-st.b-ok { color: #57e06b; }
+:root[data-theme='dark'] .badge-st.b-warn { color: #ffab80; }
+:root[data-theme='dark'] .badge-st.b-crit { color: #ff8282; }
+:root[data-theme='dark'] .badge-st.b-info { color: #7bb8ff; }
+
+/* Bangunan TPS hero di halaman Detail TPS */
+.detail-bangunan-hero {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; align-items: stretch;
+}
+.detail-bangunan-svg {
+  background: radial-gradient(#22382f 1px, transparent 1.4px) 0 0 / 18px 18px, #0c1915;
+  border-radius: 4px; padding: 14px; display: flex; align-items: center; justify-content: center;
+}
+.detail-bangunan-ringkas { display: flex; flex-direction: column; gap: 14px; justify-content: space-between; }
+.detail-angka-utama { display: flex; gap: 16px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.zona-kartu-list { display: grid; gap: 10px; }
+.zona-kartu {
+  width: 100%; border: 1px solid var(--line); background: var(--surface-2); border-radius: 4px;
+  padding: 10px 12px; display: grid; gap: 5px; transition: border-color 0.15s, background 0.15s;
+}
+.zona-kartu:hover, .zona-kartu.aktif { border-color: var(--kuning-tua); background: var(--hover); }
+.zona-kartu header { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; }
+.zona-kartu header span { display: inline-flex; align-items: center; gap: 7px; font-weight: 650; }
+.zona-kartu header i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.zona-kartu small { color: var(--text-2); font-size: 0.78rem; }
+.detail-catatan-sirkular { padding-top: 8px; border-top: 1px solid var(--line); }
+
+/* Kartu sensor EM400-UDL */
+.sensor-card {
+  border: 1px solid var(--line); background: var(--surface-2); border-radius: 4px;
+  padding: 16px; display: grid; gap: 10px;
+}
+.sensor-card-alert { border-color: var(--serious); box-shadow: inset 0 0 0 1px rgba(241, 138, 89, 0.35); }
+.sensor-card > header { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sensor-metrik { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sensor-metrik > div { background: var(--surface); border: 1px solid var(--grid); border-radius: 3px; padding: 8px 10px; display: grid; gap: 2px; }
+.sensor-metrik small { font-size: 0.72rem; color: var(--text-2); }
+.sensor-metrik strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.sensor-area-cfg { display: grid; gap: 6px; }
+.chip-baris { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-kat {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border: 1px solid var(--line-2); border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+  background: var(--surface); opacity: 0.55;
+}
+.chip-kat.on { opacity: 1; }
+.chip-kat i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.sensor-aksi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+
+/* Timbangan + UC300 */
+.uc300-sim-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+  padding: 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px;
+}
+.uc300-sim-bar label { display: grid; gap: 4px; font-size: 0.8rem; color: var(--text-2); }
+.uc300-sim-bar .isian { min-width: 160px; }
+.uc300-antre {
+  margin-top: 14px; padding: 14px; border: 1px dashed var(--kuning-tua);
+  border-radius: 4px; background: rgba(255, 198, 41, 0.06); display: grid; gap: 10px;
+}
+.uc300-antre h3 { font-size: 0.9rem; }
+.uc300-antre ul { display: grid; gap: 8px; }
+.uc300-antre li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+}
+.uc300-antre-aksi { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Alert lifecycle & threshold control */
+.ambang-ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-2); }
+.ambang-ctrl input[type='range'] { width: 88px; height: 18px; }
+.alert-item-aksi { grid-template-columns: 18px 1fr !important; }
+.alert-meta-baris { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 5px; }
+.btn-link {
+  font-size: 0.78rem; font-weight: 700; color: var(--s1); text-decoration: underline; text-underline-offset: 2px;
+}
+.btn-link:hover { opacity: 0.8; }
+
+/* Dashboard DLH kategori berat */
+.kat-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 6px; }
+.kat-stat-box {
+  background: var(--surface-2); border: 1px solid var(--line); border-left: 4px solid var(--line-2);
+  border-radius: 4px; padding: 12px 14px; display: grid; gap: 2px;
+}
+.kat-stat-box span { font-size: 0.8rem; color: var(--text-2); }
+.kat-stat-box strong { font-size: 1.35rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.kat-stat-box strong small { font-size: 0.85rem; font-weight: 500; }
+
+/* Peta popup mini bangunan & zona */
+.peta-kartu-lebar { width: 356px; }
+.peta-bangunan-mini {
+  background: #0c1915; border-radius: 4px; padding: 6px; margin: 4px 0;
+}
+.zona-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0; }
+.zona-mini-item {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px;
+  padding: 5px 7px; display: grid; gap: 2px; font-size: 0.75rem;
+}
+.zona-mini-item span { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); }
+.zona-mini-item i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+
+/* Ekonomi Sirkular */
+.sirkular-kanvas { background: var(--surface); }
+.sirkular-svg-wrap { width: 100%; overflow-x: auto; padding: 4px 0; }
+.sirkular-svg { width: 100%; min-width: 780px; height: auto; display: block; }
+.sk-node { cursor: pointer; transition: opacity 0.15s; }
+.sk-node:hover { opacity: 0.92; }
+.sirkular-detail-box {
+  margin-top: 14px; padding: 14px 16px; border-radius: 4px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start;
+}
+.sirkular-detail-box h3 { font-size: 0.98rem; margin-bottom: 4px; }
+
+/* Arsitektur IoT Paket T2.3 */
+.arsi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.arsi-kolom {
+  border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2);
+  padding: 14px; display: grid; gap: 10px; align-content: start;
+}
+.arsi-kolom > header { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.arsi-kolom > header h3 { font-size: 0.95rem; }
+.arsi-0 { border-top: 3px solid #16a34a; }
+.arsi-1 { border-top: 3px solid #0ea5a4; }
+.arsi-2 { border-top: 3px solid #f59e0b; }
+.arsi-3 { border-top: 3px solid #7c5dfa; }
+.arsi-kolom ul { display: grid; gap: 10px; }
+.arsi-kolom li { background: var(--surface); border: 1px solid var(--grid); border-radius: 3px; padding: 10px; display: grid; gap: 4px; }
+.arsi-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; flex-wrap: wrap; font-size: 0.85rem; }
+.arsi-kolom li p { font-size: 0.78rem; color: var(--text-2); line-height: 1.4; }
+
+/* Aplikasi Petugas upgrade (Timbang UC300 + 3 tab) */
+.hp-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px; margin: 12px 0; display: grid; gap: 10px;
+}
+.hp-field { display: grid; gap: 4px; font-size: 0.78rem; color: var(--text-2); }
+.hp-field input, .hp-field select {
+  height: 36px; border: 1px solid var(--line-2); border-radius: 4px;
+  background: var(--bg); padding: 0 8px; font-size: 0.85rem; color: var(--text);
+}
+.hp-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hp-btn-utama {
+  width: 100%; min-height: 40px; border-radius: 4px; background: var(--kuning); color: #10201b;
+  font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.hp-btn-utama:hover { background: #ffd65c; }
+.hp-sub { font-size: 0.88rem; margin: 14px 0 8px; }
+.hp-timbang-list, .hp-riwayat-list { display: grid; gap: 8px; }
+.hp-timbang-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px; display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important;
+}
+.hp-timbang-head { display: flex; justify-content: space-between; align-items: center; }
+.hp-kat-pilih { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.hp-kat-pilih button {
+  min-height: 34px !important; margin-top: 0 !important; font-size: 0.78rem; font-weight: 700;
+  border: 1px solid var(--line-2); background: var(--surface-2) !important; color: var(--text) !important; border-radius: 4px;
+}
+.hp-riwayat-list li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 10px 12px; display: flex !important; justify-content: space-between; align-items: center; gap: 8px;
+}
+.hp-riwayat-list li > div { display: grid; gap: 2px; }
+.hp-riwayat-kanan { text-align: right; justify-items: end; }
+.hp-alert-card { display: grid !important; gap: 8px; }
+.hp-alert-top { display: flex; gap: 10px; align-items: flex-start; }
+.hp-alert-top > div { display: grid; gap: 2px; }
+.hp-alert-btn { display: flex; gap: 6px; }
+.hp-alert-btn button {
+  flex: 1; min-height: 34px !important; margin-top: 0 !important; font-size: 0.78rem; font-weight: 700;
+  border-radius: 4px; background: var(--surface-2) !important; color: var(--text) !important; border: 1px solid var(--line-2);
+}
+.hp-alert-btn button.selesai { background: var(--kuning) !important; color: #10201b !important; border-color: var(--kuning); }
+.hp-nav-3 { grid-template-columns: repeat(3, 1fr) !important; }
+.hp-nav-3 button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 0.85rem; }
+.hp-nav-3 em {
+  font-style: normal; background: var(--critical); color: #fff; font-size: 0.7rem;
+  min-width: 18px; height: 18px; line-height: 18px; border-radius: 9px; padding: 0 5px;
+}
+
+@media (max-width: 1240px) {
+  .detail-bangunan-hero { grid-template-columns: 1fr; }
+  .arsi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kat-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .arsi-grid, .kat-stat-grid, .sensor-metrik { grid-template-columns: 1fr 1fr; }
+}
